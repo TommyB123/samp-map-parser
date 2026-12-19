@@ -4,7 +4,7 @@ import unicodedata
 from typing import Tuple, List
 from pathlib import Path
 
-from parsers.object import parse_dynamic_object_line, SampObject
+from parsers.object import parse_dynamic_object_line, SampObject, parse_dynamic_object_ex_line, parse_create_object_line
 from parsers.material import parse_material_line
 from parsers.material_text import parse_material_text_line
 from parsers.removals import parse_building_removal_line, SampBuildingRemoval
@@ -88,6 +88,17 @@ def parse_map(map_input_file: Path) -> Tuple[List[SampBuildingRemoval], List[Sam
                         material = parse_material_line(line)
                         if material:
                             objects[-1].materials.append(material)
+
+                    # CreateObject and CreateDynamicObjectEx
+                    elif 'CreateDynamicObjectEx(' in line:
+                        obj = parse_dynamic_object_ex_line(line)
+                        if obj:
+                            objects.append(obj)
+                    elif 'CreateObject(' in line:
+                        obj = parse_create_object_line(line)
+                        if obj:
+                            objects.append(obj)
+
                     elif 'SetDynamicObjectMaterialText(' in line:
                         text = parse_material_text_line(line)
                         if text:
