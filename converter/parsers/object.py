@@ -46,3 +46,44 @@ def parse_dynamic_object_line(line: str, **defaults) -> SampObject:
     except (IndexError, ValueError) as e:
         print(f"Error processing line: {line}\n{e}")
         return None
+
+def parse_dynamic_object_ex_line(line: str, **defaults) -> SampObject:
+    """Extract and return attributes from a 'CreateDynamicObjectEx' line."""
+    line = re.sub(r'^.*CreateDynamicObjectEx\(|\);\s*(\w+)?', '', line)
+    params = [param.strip() for param in line.split(',')]
+
+    try:
+        return SampObject(
+            modelid=int(params[0]),
+            x=float(params[1]),
+            y=float(params[2]),
+            z=float(params[3]),
+            rx=float(params[4]),
+            ry=float(params[5]),
+            rz=float(params[6]),
+            streamdistance=float(params[7]) if len(params) > 7 else defaults.get('default_streamdist', 300.0),
+            drawdist=float(params[8]) if len(params) > 8 else defaults.get('default_drawdist', 300.0)
+        )
+    except (IndexError, ValueError) as e:
+        print(f"Error processing line: {line}\n{e}")
+        return None
+
+def parse_create_object_line(line: str, **defaults) -> SampObject:
+    """Extract and return attributes from a 'CreateObject line."""
+    line = re.sub(r'^.*CreateObject\(|\);\s*(\w+)?', '', line)
+    params = [param.strip() for param in line.split(',')]
+
+    try:
+        return SampObject(
+            modelid=int(params[0]),
+            x=float(params[1]),
+            y=float(params[2]),
+            z=float(params[3]),
+            rx=float(params[4]),
+            ry=float(params[5]),
+            rz=float(params[6]),
+            drawdist=float(params[7]) if len(params) > 7 else defaults.get('default_drawdist', 300.0)
+        )
+    except (IndexError, ValueError) as e:
+        print(f"Error processing line: {line}\n{e}")
+        return None
