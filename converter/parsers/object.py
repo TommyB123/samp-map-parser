@@ -106,8 +106,8 @@ def parse_dynamic_object_ex_line(line: str, **defaults) -> SampObjectEx:
             rx=float(params[4]),
             ry=float(params[5]),
             rz=float(params[6]),
-            streamdistance=float(params[7]) if len(params) > 7 else defaults.get('default_streamdist', 0),
-            drawdistance=float(params[8]) if len(params) > 8 else defaults.get('default_drawdist', 0)
+            streamdistance=float(params[7]) if len(params) > 7 else defaults.get('default_streamdist', 300.0),
+            drawdistance=float(params[8]) if len(params) > 8 else defaults.get('default_drawdist', 300.0)
         )
     except (IndexError, ValueError) as e:
         print(f"Error processing line: {line}\n{e}")
@@ -127,7 +127,7 @@ def parse_create_object_line(line: str, **defaults) -> SampCreateObject:
             rx=float(params[4]),
             ry=float(params[5]),
             rz=float(params[6]),
-            drawdistance=float(params[7]) if len(params) > 7 else defaults.get('default_drawdist', 0)
+            drawdistance=float(params[7]) if len(params) > 7 else defaults.get('default_drawdist', 300.0)
         )
     except (IndexError, ValueError) as e:
         print(f"Error processing line: {line}\n{e}")
